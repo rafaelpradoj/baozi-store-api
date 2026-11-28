@@ -91,7 +91,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"nome\": \"Rafael5239095\",\n    \"clienteDesde\": \"2026-11-24\"\n}",
+              "raw": "{\n    \"nome\": \"Rafael Prado\",\n    \"clienteDesde\": \"2026-11-24\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -154,7 +154,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"nome\": \"Baozi Tradicional de Carne Suína\",\n    \"preco\": 12.50,\n    \"estoque\": true\n}",
+              "raw": "{\n    \"nome\": \"Baozi Tradicional de Carne Suina\",\n    \"preco\": 12.50,\n    \"estoque\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -218,7 +218,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"nome\": \"Baozi Tradicional de Carne Suína\",\n    \"preco\": 14.00,\n    \"estoque\": true\n}",
+              "raw": "{\n    \"nome\": \"Baozi Tradicional de Carne Suina\",\n    \"preco\": 14.00,\n    \"estoque\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
