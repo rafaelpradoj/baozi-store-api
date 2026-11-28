@@ -36,9 +36,8 @@ O código-fonte segue a arquitetura em camadas do padrão MVC no pacote base `co
 
 ```text
 src/main/java/com/baozistore/api/
-├── config/         # Configurações globais (CORS, datas, etc.)
+├── config/         # Configurações globais (CORS) e tratamento global de exceções
 ├── controller/     # Controllers REST (Exposição dos endpoints HTTP)
-├── exception/      # Tratamento global de exceções e respostas de erro
 ├── model/          # Entidades JPA (Mapeamento de tabelas MySQL)
 ├── repository/     # Interfaces Spring Data JPA
 └── service/        # Regras de negócio e validações das operações
@@ -90,20 +89,21 @@ podman exec -e MYSQL_PWD=AppBaozi@2026 baozi-mysql mysql -u baozi_app baozi_stor
 
 ### Configuração de Ambiente (`src/main/resources/application.properties`)
 ```properties
+# Identificacao da aplicacao
 spring.application.name=baozi-store-api
 server.port=8080
 
-# Conexão MySQL
-spring.datasource.url=jdbc:mysql://localhost:3306/baozi_store?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=baozi_app
-spring.datasource.password=AppBaozi@2026
+# Conexao com o MySQL no Podman (permite sobrescrita via variaveis de ambiente)
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/baozi_store?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo}
+spring.datasource.username=${DB_USER:baozi_app}
+spring.datasource.password=${DB_PASS:AppBaozi@2026}
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-# Configurações do Hibernate / JPA
+# JPA / Hibernate (o dialeto MySQL 8+ e detectado automaticamente)
 spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
 ```
 
 ### Executar a API via Maven
