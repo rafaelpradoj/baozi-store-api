@@ -87,7 +87,13 @@ podman exec -e MYSQL_PWD=AppBaozi@2026 baozi-mysql mysql -u baozi_app baozi_stor
 
 ## 🚀 Como Executar a Aplicação
 
-### Configuração de Ambiente (`src/main/resources/application.properties`)
+### 1. Clonar o Repositório
+```bash
+git clone [https://github.com/rafaelpradoj/baozi-store-api.git](https://github.com/rafaelpradoj/baozi-store-api.git)
+cd baozi-store-api
+```
+
+### 2. Configuração de Ambiente (`src/main/resources/application.properties`)
 ```properties
 # Identificacao da aplicacao
 spring.application.name=baozi-store-api
@@ -104,9 +110,12 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.open-in-view=false
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+
+# Respostas de erro legiveis em JSON
+server.error.include-message=always
 ```
 
-### Executar a API via Maven
+### 3. Executar a API via Maven
 Na raiz do projeto, rode:
 ```bash
 mvn spring-boot:run
@@ -133,10 +142,10 @@ A API estará acessível em `http://localhost:8080`.
 
 | Método | Endpoint | Descrição | Corpo da Requisição (JSON) | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| `POST` | `/api/produtos` | Cadastra um novo produto | `{"nome": "Baozi Tradicional de Carne Suína", "preco": 12.50, "estoque": true}` | `201` |
+| `POST` | `/api/produtos` | Cadastra um novo produto | `{"nome": "Baozi Tradicional de Carne Suina", "preco": 12.50, "estoque": true}` | `201` |
 | `GET` | `/api/produtos` | Lista todos os produtos | N/A | `200` |
 | `GET` | `/api/produtos/{id}` | Busca produto por ID | N/A | `200` |
-| `PUT` | `/api/produtos/{id}` | Atualiza produto por ID | `{"nome": "Baozi de Legumes", "preco": 10.00, "estoque": true}` | `200` |
+| `PUT` | `/api/produtos/{id}` | Atualiza produto por ID | `{"nome": "Baozi Tradicional de Carne Suina", "preco": 14.00, "estoque": true}` | `200` |
 | `DELETE` | `/api/produtos/{id}` | Apaga produto por ID | N/A | `204` |
 
 ---
@@ -161,8 +170,8 @@ A suíte de testes de integração e automação com Postman está arquivada no 
 1. Abra o Postman.
 2. Clique em **Import**.
 3. Selecione os arquivos:
-   * `docs/postman/Baozi_Store_API.postman_collection.json`
-   * `docs/postman/Baozi_Store_Local.postman_environment.json`
+   * `docs/postman/baozi-store-api.postman_collection.json`
+   * `docs/postman/baozi-store-local.postman_environment.json`
 4. Selecione o ambiente **Baozi Store - Local** no canto superior direito do Postman antes de executar a coleção.
 
 ---
